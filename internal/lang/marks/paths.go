@@ -163,3 +163,12 @@ func MarksEqual(a, b []cty.PathValueMarks) bool {
 
 	return true
 }
+
+func ValueMarks[T any](val cty.Value) []T {
+	marks := val.Marks()
+	result := make([]T, 0, len(marks))
+	for mark := range marks {
+		result = append(result, mark.(T))
+	}
+	return result
+}

@@ -63,9 +63,6 @@ func (n *nodeResourcePolicy) Execute(ctx EvalContext, operation walkOperation) t
 		return diags
 	}
 
-	attrs, _ := n.After.UnmarkDeep()
-	priorAttrs, _ := n.Before.UnmarkDeep()
-
 	var policyOperation proto.Operation
 	switch action := n.Action; action {
 	case plans.Create:
@@ -103,7 +100,7 @@ func (n *nodeResourcePolicy) Execute(ctx EvalContext, operation walkOperation) t
 	}
 
 	rscConfig := modCfg.Module.ResourceByAddr(n.ResourceAddr.Resource.Resource)
-	result := evaluatePolicies(ctx, n.ResourceAddr, rscConfig, blockSchema, attrs, priorAttrs, meta, callbacks)
+	result := evaluatePolicies(ctx, n.ResourceAddr, rscConfig, blockSchema, n.After, n.Before, meta, callbacks)
 	ctx.PolicyResults().AddResource(n.ResourceAddr, result, rscConfig)
 	return diags
 }
