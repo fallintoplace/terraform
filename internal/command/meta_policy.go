@@ -129,7 +129,7 @@ func (h *policyModuleInstallHook) EvaluatePolicy(ctx context.Context, req *confi
 	moduleAddr := req.Path.String()
 	moduleCall := h.rootModule.ModuleCalls[req.Name]
 	result := h.client.EvaluateModule(ctx, policy.EvaluationRequest[*proto.PolicyEvaluateModuleRequest_ModuleMetadata]{
-		Attrs:  cty.NilVal,
+		Attrs:  policy.PolicyValue{Raw: cty.NilVal},
 		Target: source,
 		Meta: &proto.PolicyEvaluateModuleRequest_ModuleMetadata{
 			Address: moduleAddr,
@@ -218,7 +218,7 @@ func (p *providerPolicyHook) ProviderVersionSelected(ctx context.Context, provid
 
 		// Configuration attributes may not be available during init, so we will not
 		// send any attributes to the policy client.
-		Attrs: cty.NilVal,
+		Attrs: policy.PolicyValue{Raw: cty.NilVal},
 		Meta: &proto.PolicyEvaluateProviderRequest_ProviderMetadata{
 			Name:       provider.Type,
 			Namespace:  provider.Namespace,
